@@ -107,7 +107,8 @@ The CSV dialect must be readable with the default ``reader`` of Python's
 
 * field delimiter: ``,`` (comma),
 * quoting char: ``"`` (straight double quote),
-* line terminator: either ``\r\n`` or ``\n``.
+* line terminator: either ``\r\n`` or ``\n``,
+* no header line.
 
 Each record is composed of three elements: the file's **path**, the **hash**
 of the contents, and its **size**.
