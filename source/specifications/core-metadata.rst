@@ -6,7 +6,7 @@
 Core metadata specifications
 ============================
 
-This page describes version 2.6, approved in May 2026.
+This page describes version 2.7, approved in December 2026.
 
 Fields defined in the following specification should be considered valid,
 complete and not subject to change. The required fields are:
@@ -50,7 +50,7 @@ Metadata-Version
 .. versionadded:: 1.0
 
 Version of the file format; legal values are "1.0", "1.1", "1.2", "2.1",
-"2.2", "2.3", "2.4", "2.5", and "2.6".
+"2.2", "2.3", "2.4", "2.5", "2.6", and "2.7".
 
 Automated tools consuming metadata SHOULD warn if ``metadata-version`` is
 greater than the highest version they support, and MUST fail if
@@ -115,8 +115,8 @@ Dynamic (multiple use)
    Previously any field listed in Dynamic was ignored in an sdist.
 
 A string containing the name of another core metadata field. The field
-names ``Name``, ``Version``, and ``Metadata-Version`` may not be specified
-in this field.
+names ``Name``, ``Version``, ``Metadata-Version``, ``Build-Requires``,
+``Build-Backend`` and ``Build-Backend-Path`` may not be specified in this field.
 
 When found in the metadata of a source distribution, the following
 rules apply:
@@ -794,6 +794,69 @@ Examples::
     Import-Namespace: zope
     Import-Name: _private_module ; private
 
+Build-Requires (multiple use)
+=============================
+
+.. versionadded:: 2.7
+
+A string containing the build requirements of the project. Each entry is a value
+from ``requires`` in the :ref:`[build-system] <pyproject-build-system-table>`
+table. There MUST be exactly one entry of ``Build-Requires`` for each value of
+``requires`` in ``[build-system]`` in ``pyproject.toml``. The headers MUST
+preserve the order in ``pyproject.toml``.
+
+Note that ``requires = []`` is possible in ``pyproject.toml``, in which case
+this field is not emitted. Legacy setuptools support is the responsibility of
+the build frontend. ``setuptools`` or variations thereof MUST NOT be written to
+this field as legacy default. Build frontends MAY apply legacy setuptools
+support if this field is not present.
+
+Since the entries are requirements, the field otherwise matches
+:ref:`Requires-Dist <core-metadata-requires-dist>`. See
+:ref:`dependency-specifiers` for full details of the allowed format.
+
+Examples::
+
+    Build-Requires: hatchling >=1
+    Build-Requires: hatch-vcs
+
+Build-Backend
+=============
+
+.. versionadded:: 2.7
+
+A string naming a Python object that will be used to perform the build. It uses
+the :ref:`entry point syntax <entry-points>` (``module.submodule:object``). The
+value is ``build-backend`` in the
+:ref:`[build-system] <pyproject-build-system-table>` table. See :pep:`517` for
+details on this value. This field MUST be provided if the ``build-backend`` key
+is used in ``[build-system]`` in ``pyproject.toml``.
+
+Legacy setuptools support is the responsibility of the build frontend.
+``setuptools.build_meta:__legacy__`` or variations thereof MUST NOT be written
+to this field as legacy default. Build frontends MAY apply legacy setuptools
+support if this field is not present.
+
+Examples::
+
+   Build-Backend: hatchling.build
+
+Build-Backend-Path (multiple use)
+==========================
+
+.. versionadded:: 2.7
+
+A string containing a directory, which the build frontend will add to the start
+of ``sys.path`` when loading the backend, and running the backend hooks.
+See :pep:`517` for details on this value. The value is ``backend-path`` in the
+:ref:`[build-system] <pyproject-build-system-table>` table. There MUST be
+exactly one entry of ``Build-Backend-Path`` for each value of ``backend-path`` in
+``[build-system]`` in ``pyproject.toml``. The headers MUST preserve the order in
+``pyproject.toml``.
+
+Examples::
+
+   Build-Backend-Path: .
 
 Rarely Used Fields
 ==================
@@ -1087,6 +1150,8 @@ History
   - Allowed a multiple use field marked ``Dynamic`` to be appended to in a
     wheel built from a sdist, requiring the wheel to preserve the value(s)
     present in the sdist.
+
+- December 2026: Core metadata 2.7 adds the build system fields.
 
 ----
 

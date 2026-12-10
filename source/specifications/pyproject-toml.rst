@@ -22,6 +22,75 @@ tables are currently specified, namely
 :ref:`[tool] <pyproject-tool-table>`. Other tables are reserved for future
 use (tool-specific configuration should use the ``[tool]`` table).
 
+.. _static-and-dynamic-metadata:
+
+Static and dynamic metadata
+===========================
+
+The ``[project]`` and the ``[build-system]`` table together specify the
+project's :ref:`core metadata <core-metadata>`.
+
+There are two kinds of metadata: *static* and *dynamic*. Static
+metadata is specified in the ``pyproject.toml`` file directly and
+cannot be specified or changed by a tool (this includes data
+*referred* to by the metadata, e.g. the contents of files referenced
+by the metadata). Dynamic metadata is listed via the ``dynamic`` key
+(defined later in this specification) and represents metadata that a
+tool will later provide.
+
+The fields from ``[build-system]`` must either be static or absent. Only certain
+fields from ``[project]`` may be dynamic. The lack of a ``[project]`` table
+implicitly means the :term:`build backend <Build Backend>` will dynamically
+provide all keys.
+
+A key that is allowed to be ``dynamic`` and whose value is a list or a table of
+arbitrary entries MAY be specified statically *and* listed in ``dynamic`` at the
+same time. In that case the entries given statically are fixed and a build
+back-end MAY only *append* further entries to them; the back-end MUST NOT
+remove, reorder, or modify any statically-specified entries. See the
+:ref:`dynamic <pyproject-toml-dynamic>` key for details.
+
+The only keys required to be statically defined in ``[project]`` are:
+
+- ``name``
+
+The keys which are required but may be specified *either* statically
+or listed as dynamic are:
+
+- ``version``
+
+All other keys are considered optional and may be specified
+statically, listed as dynamic, or left unspecified.
+
+The complete list of keys allowed in the ``[project]`` table are:
+
+- ``authors``
+- ``classifiers``
+- ``dependencies``
+- ``description``
+- ``dynamic``
+- ``entry-points``
+- ``gui-scripts``
+- ``import-names``
+- ``import-namespaces``
+- ``keywords``
+- ``license``
+- ``license-files``
+- ``maintainers``
+- ``name``
+- ``optional-dependencies``
+- ``readme``
+- ``requires-python``
+- ``scripts``
+- ``urls``
+- ``version``
+
+The complete list of keys allowed in the ``[build-system]`` table are:
+
+- ``requires``
+- ``build-backend``
+- ``backend-path``
+
 .. _pyproject-build-system-table:
 
 Declaring build system dependencies: the ``[build-system]`` table
@@ -104,62 +173,6 @@ the TOML file for illustrative purposes only, the following
 
 Declaring project metadata: the ``[project]`` table
 ===================================================
-
-The ``[project]`` table specifies the project's :ref:`core metadata <core-metadata>`.
-
-There are two kinds of metadata: *static* and *dynamic*. Static
-metadata is specified in the ``pyproject.toml`` file directly and
-cannot be specified or changed by a tool (this includes data
-*referred* to by the metadata, e.g. the contents of files referenced
-by the metadata). Dynamic metadata is listed via the ``dynamic`` key
-(defined later in this specification) and represents metadata that a
-tool will later provide.
-
-A key whose value is a list or a table of arbitrary entries MAY be
-specified statically *and* listed in ``dynamic`` at the same time. In
-that case the entries given statically are fixed and a build back-end
-MAY only *append* further entries to them; the back-end MUST NOT
-remove, reorder, or modify any statically-specified entries. See the
-:ref:`dynamic <pyproject-toml-dynamic>` key for details.
-
-The lack of a ``[project]`` table implicitly means the :term:`build backend <Build Backend>`
-will dynamically provide all keys.
-
-The only keys required to be statically defined are:
-
-- ``name``
-
-The keys which are required but may be specified *either* statically
-or listed as dynamic are:
-
-- ``version``
-
-All other keys are considered optional and may be specified
-statically, listed as dynamic, or left unspecified.
-
-The complete list of keys allowed in the ``[project]`` table are:
-
-- ``authors``
-- ``classifiers``
-- ``dependencies``
-- ``description``
-- ``dynamic``
-- ``entry-points``
-- ``gui-scripts``
-- ``import-names``
-- ``import-namespaces``
-- ``keywords``
-- ``license``
-- ``license-files``
-- ``maintainers``
-- ``name``
-- ``optional-dependencies``
-- ``readme``
-- ``requires-python``
-- ``scripts``
-- ``urls``
-- ``version``
-
 
 .. _pyproject-toml-name:
 
@@ -724,5 +737,7 @@ History
 
 - August 2026: Document self-referential extra as a supported feature by many
   modern package managers of Python.
+
+- December 2026: Added the build system to core metadata.
 
 .. _TOML: https://toml.io
