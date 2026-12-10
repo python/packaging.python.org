@@ -136,7 +136,7 @@ project, except ``.pyc`` files corresponding to ``.py`` files listed in
 ``RECORD``, which are optional.
 Notably, the contents of the ``.dist-info`` directory (including the ``RECORD``
 file itself) must be listed.
-Directories should not be listed.
+Directories MUST NOT be listed.
 
 To completely uninstall a package, a tool needs to remove all
 files listed in ``RECORD``, all ``.pyc`` files (of all optimization levels)
