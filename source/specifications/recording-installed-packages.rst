@@ -96,11 +96,13 @@ If it cannot be created, or if required core metadata is not available,
 installers must report an error and fail to install the project.
 
 
+.. _record-file-format:
+
 The RECORD file
 ===============
 
-The ``RECORD`` file holds the list of installed files.
-It is a CSV file containing one record (line) per installed file.
+The ``RECORD`` file lists files in a wheel or in an installed project.
+It is a CSV file containing one record (line) per listed file.
 
 The CSV dialect must be readable with the default ``reader`` of Python's
 ``csv`` module:
@@ -109,31 +111,23 @@ The CSV dialect must be readable with the default ``reader`` of Python's
 * quoting char: ``"`` (straight double quote),
 * line terminator: either ``\r\n`` or ``\n``.
 
-Each record is composed of three elements: the file's **path**, the **hash**
-of the contents, and its **size**.
+Each record line contains an entry for a file with three fields, called
+**path**, **hash** and **size**. Only the path is still used, while hash and
+size are deprecated.
 
-The *path* may be either absolute, or relative to the directory containing
-the ``.dist-info`` directory (commonly, the ``site-packages`` directory).
+For installed projects, the path may be either absolute, or relative to the
+directory containing the ``.dist-info`` directory (commonly, the
+``site-packages`` directory).
 On Windows, directories may be separated either by forward- or backslashes
 (``/`` or ``\``).
 
-The *hash* is either an empty string or the name of a hash algorithm from
-:py:data:`hashlib.algorithms_guaranteed`, followed by the equals character ``=`` and
-the digest of the file's contents, encoded with the urlsafe-base64-nopad
-encoding (:py:func:`base64.urlsafe_b64encode(digest) <base64.urlsafe_b64encode()>` with trailing ``=`` removed).
+Tools reading ``RECORD`` MUST NOT expect the presence or absence of any
+particular value or format in either deprecated field. Tools writing ``RECORD``
+MAY leave both fields empty, retaining both trailing commas.
 
-The *size* is either the empty string, or file's size in bytes,
-as a base 10 integer.
-
-For any file, either or both of the *hash* and *size* fields may be left empty.
-Commonly, entries for ``.pyc`` files and the ``RECORD`` file itself have empty
-*hash* and *size*.
-For other files, leaving the information out is discouraged, as it
-prevents verifying the integrity of the installed project.
-
-If the ``RECORD`` file is present, it must list all installed files of the
-project, except ``.pyc`` files corresponding to ``.py`` files listed in
-``RECORD``, which are optional.
+If the installed ``RECORD`` file is present, it must list all installed files
+of the project, except ``.pyc`` files corresponding to ``.py`` files listed
+in ``RECORD``, which are optional.
 Notably, the contents of the ``.dist-info`` directory (including the ``RECORD``
 file itself) must be listed.
 Directories should not be listed.
@@ -143,24 +137,24 @@ files listed in ``RECORD``, all ``.pyc`` files (of all optimization levels)
 corresponding to removed ``.py`` files, and any directories emptied by
 the uninstallation.
 
-Here is an example snippet of a possible ``RECORD`` file::
+Here is an example snippet of an installed ``RECORD`` file::
 
-    /usr/bin/black,sha256=iFlOnL32lIa-RKk-MDihcbJ37wxmRbE4xk6eVYVTTeU,220
-    ../../../bin/blackd,sha256=lCadt4mcU-B67O1gkQVh7-vsKgLpx6ny1le34Jz6UVo,221
+    /usr/bin/black,,
+    ../../../bin/blackd,,
     __pycache__/black.cpython-38.pyc,,
     __pycache__/blackd.cpython-38.pyc,,
-    black-19.10b0.dist-info/INSTALLER,sha256=zuuue4knoyJ-UwPPXg8fezS7VCrXJQrAP7zeNuwvFQg,4
-    black-19.10b0.dist-info/licenses/LICENSE,sha256=nAQo8MO0d5hQz1vZbhGqqK_HLUqG1KNiI9erouWNbgA,1080
-    black-19.10b0.dist-info/METADATA,sha256=UN40nGoVVTSpvLrTBwNsXgZdZIwoKFSrrDDHP6B7-A0,58841
+    black-19.10b0.dist-info/INSTALLER,,
+    black-19.10b0.dist-info/licenses/LICENSE,,
+    black-19.10b0.dist-info/METADATA,,
     black-19.10b0.dist-info/RECORD,,
-    black.py,sha256=45IF72OgNfF8WpeNHnxV2QGfbCLubV5Xjl55cI65kYs,140161
-    blackd.py,sha256=JCxaK4hLkMRwVfZMj8FRpRRYC0172-juKqbN22bISLE,6672
-    blib2to3/__init__.py,sha256=9_8wL9Scv8_Cs8HJyJHGvx1vwXErsuvlsAqNZLcJQR0,8
+    black.py,,
+    blackd.py,,
+    blib2to3/__init__.py,,
     blib2to3/__pycache__/__init__.cpython-38.pyc,,
-    blib2to3/__pycache__/pygram.cpython-38.pyc,sha256=zpXgX4FHDuoeIQKO_v0sRsB-RzQFsuoKoBYvraAdoJw,1512
-    blib2to3/__pycache__/pytree.cpython-38.pyc,sha256=LYLplXtG578ZjaFeoVuoX8rmxHn-BMAamCOsJMU1b9I,24910
-    blib2to3/pygram.py,sha256=mXpQPqHcamFwch0RkyJsb92Wd0kUP3TW7d-u9dWhCGY,2085
-    blib2to3/pytree.py,sha256=RWj3IL4U-Ljhkn4laN0C3p7IRdfvT3aIRjTV-x9hK1c,28530
+    blib2to3/__pycache__/pygram.cpython-38.pyc,,
+    blib2to3/__pycache__/pytree.cpython-38.pyc,,
+    blib2to3/pygram.py,,
+    blib2to3/pytree.py,,
 
 If the ``RECORD`` file is missing, tools that rely on ``.dist-info`` must not
 attempt to uninstall or upgrade the package.
@@ -287,3 +281,5 @@ History
   :pep:`627`.
 - December 2024: The :file:`.dist-info/licenses/` directory was specified through
   :pep:`639`.
+- December 2026: Deprecated ``hash`` and ``size``, allows tools to repair the
+  ``RECORD``.

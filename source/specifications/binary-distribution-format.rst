@@ -236,21 +236,20 @@ The .dist-info directory
 #. METADATA is the package metadata, the same format as PKG-INFO as
    found at the root of sdists.
 #. WHEEL is the wheel metadata specific to a build of the package.
-#. RECORD is a list of (almost) all the files in the wheel and their
-   secure hashes.  Unlike PEP 376, every file except RECORD, which
-   cannot contain a hash of itself, must include its hash.  The hash
-   algorithm must be sha256 or better; specifically, md5 and sha1 are
-   not permitted.
+#. ``RECORD`` lists the files in the wheel and follows the
+   :ref:`RECORD file format <record-file-format>`. The path field is the file's
+   path within the archive. The hash and size fields are deprecated and
+   MUST NOT be evaluated.
 #. PEP 376's INSTALLER and REQUESTED are not included in the archive.
 #. RECORD.jws and RECORD.p7s are deprecated.  Where they are still
    used, neither RECORD.jws nor RECORD.p7s are mentioned in RECORD.
    Build backends and other tools must not add them to wheels anymore,
    installers should be aware that these files may still be part of
    some wheels.
-#. During extraction, wheel installers verify all the hashes in RECORD
-   against the file contents.  Apart from RECORD, RECORD.jws and
-   RECORD.p7s, installation will fail if any file in the archive is not
-   both mentioned and correctly hashed in RECORD.
+#. During extraction, wheel installers check if any file in the archive other
+   than ``RECORD``, ``RECORD.jws`` or ``RECORD.p7s`` is not listed in
+   ``RECORD``, and MUST ensure that the installed ``RECORD`` lists all installed
+   files.
 
 Subdirectories in :file:`.dist-info/`
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -393,21 +392,3 @@ History
 - January 2025: Clarified that name and version needs to be normalized for
   ``.dist-info`` and ``.data`` directories.
 - January 2026: Deprecate RECORD.jws and RECORD.p7s :pep:`815`.
-
-
-Appendix
-========
-
-Example urlsafe-base64-nopad implementation:
-
-.. code-block:: python
-
-    # urlsafe-base64-nopad for Python 3
-    import base64
-
-    def urlsafe_b64encode_nopad(data):
-        return base64.urlsafe_b64encode(data).rstrip(b'=')
-
-    def urlsafe_b64decode_nopad(data):
-        pad = b'=' * (4 - (len(data) & 3))
-        return base64.urlsafe_b64decode(data + pad)

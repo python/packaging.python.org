@@ -85,8 +85,7 @@ wheels, even for pure Python projects. Wheels are meant to contain exactly what
 is to be installed, and nothing more. In particular, wheels should never include
 tests and documentation, while sdists commonly do.  Also, the wheel format is
 more complex than sdist. For example, it includes a special file -- called
-``RECORD`` -- that lists all files in the wheel along with a hash of their
-content, as a safety check of the download's integrity.
+``RECORD`` -- that lists the files in the wheel.
 
 At a glance, you might wonder if wheels are really needed for "plain and basic"
 pure Python projects. Keep in mind that due to the flexibility of sdists,
