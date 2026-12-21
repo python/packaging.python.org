@@ -138,7 +138,6 @@ If that still doesn't allow you to run ``python -m pip``:
 
 * Run ``python get-pip.py``. [2]_  This will install or upgrade pip.
 
-
   .. warning::
 
      Be cautious if you're using a Python install that's managed by your
