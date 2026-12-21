@@ -28,9 +28,8 @@ Source trees
 A *source tree* is a collection of files and directories -- like a version
 control system checkout -- which contains a :file:`pyproject.toml` file that
 can be used to build a source distribution from the contained files and
-directories. :pep:`517` and :pep:`518` specify what is required to meet the
-definition of what :file:`pyproject.toml` must contain for something to be
-deemed a source tree.
+directories. For the requirements on the contents of :file:`pyproject.toml`,
+see :pep:`517` and the :ref:`pyproject-toml-spec`.
 
 .. _source-distribution-format-sdist:
 
@@ -54,6 +53,8 @@ Code that processes source distribution files MAY recognise source distribution 
 by the ``.tar.gz`` suffix and the presence of precisely *one* hyphen in the filename.
 Code that does this may then use the distribution name and version from the filename
 without further verification.
+
+.. _source-distribution-file-format:
 
 Source distribution file format
 ===============================

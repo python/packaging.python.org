@@ -6,12 +6,15 @@ Licensing examples and user scenarios
 =====================================
 
 
-:pep:`639` has specified the way to declare a :term:`Distribution Archive`'s
-license and paths to license files and other legally required information.
+The :ref:`License-Expression <core-metadata-license-expression>` and
+:ref:`License-File <core-metadata-license-file>` fields declare a
+:term:`Distribution Archive`'s license and the paths to license files and
+other legally required information.
 This document aims to provide clear guidance how to migrate from the legacy
 to the standardized way of declaring licenses.
-Make sure your preferred build backend supports :pep:`639` before
-trying to apply the newer guidelines.
+Make sure your preferred build backend supports the
+:ref:`standardized license fields <license-and-license-files>`
+before trying to apply the newer guidelines.
 
 
 Licensing Examples

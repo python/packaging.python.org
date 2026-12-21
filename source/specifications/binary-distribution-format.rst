@@ -11,8 +11,8 @@ This page specifies the wheel format for Python packages.
 
 A wheel is a ZIP-format archive with a specially formatted file name and
 the ``.whl`` extension.  It contains a single distribution nearly as it
-would be installed according to PEP 376 with a particular installation
-scheme.  Although a specialized installer is recommended, a wheel file
+would be :ref:`installed <recording-installed-packages>` with a particular
+installation scheme.  Although a specialized installer is recommended, a wheel file
 may be installed by simply unpacking into site-packages with the standard
 'unzip' tool while preserving enough information to spread its contents
 out onto their final paths at any later time.
@@ -138,8 +138,8 @@ Python 2.7 (any Python 2.7 implementation), with no ABI (pure Python),
 on any CPU architecture.
 
 The last three components of the filename before the extension are
-called "compatibility tags."  The compatibility tags express the
-package's basic interpreter requirements and are detailed in PEP 425.
+called :ref:`compatibility tags <platform-compatibility-tags>`.  The
+compatibility tags express the package's basic interpreter requirements.
 
 Escaping and Unicode
 ''''''''''''''''''''
@@ -237,11 +237,11 @@ The .dist-info directory
    found at the root of sdists.
 #. WHEEL is the wheel metadata specific to a build of the package.
 #. RECORD is a list of (almost) all the files in the wheel and their
-   secure hashes.  Unlike PEP 376, every file except RECORD, which
-   cannot contain a hash of itself, must include its hash.  The hash
-   algorithm must be sha256 or better; specifically, md5 and sha1 are
-   not permitted.
-#. PEP 376's INSTALLER and REQUESTED are not included in the archive.
+   secure hashes.  Unlike in an :ref:`installed project <installed-project-record>`,
+   every file except RECORD, which cannot contain a hash of itself, must
+   include its hash.  The hash algorithm must be sha256 or better; specifically,
+   md5 and sha1 are not permitted.
+#. INSTALLER and REQUESTED are not included in the archive.
 #. RECORD.jws and RECORD.p7s are deprecated.  Where they are still
    used, neither RECORD.jws nor RECORD.p7s are mentioned in RECORD.
    Build backends and other tools must not add them to wheels anymore,
@@ -266,6 +266,8 @@ Subdirectory name PEP / Standard
 ``LICENSES``      `REUSE licensing framework <https://reuse.software>`__
 ``sboms``         :pep:`770`
 ================= ==============
+
+.. _dist-info-licenses-directory:
 
 The :file:`.dist-info/licenses/` directory
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

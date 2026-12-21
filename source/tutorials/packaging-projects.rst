@@ -292,9 +292,10 @@ had chosen the MIT license:
 
 Most build backends automatically include license files in packages. See your
 backend's documentation for more details.
-If you include the path to license in the ``license-files`` key of
-:file:`pyproject.toml`, and your build backend supports :pep:`639`,
-the file will be automatically included in the package.
+If your build backend supports the
+:ref:`standardized license fields <license-and-license-files>`, it will
+automatically include files that match the :ref:`license-files` patterns in
+:file:`pyproject.toml`.
 
 
 Including other files

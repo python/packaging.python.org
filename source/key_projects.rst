@@ -515,8 +515,8 @@ pdm
 `GitHub <https://github.com/pdm-project/pdm/>`__ |
 :pypi:`PyPI <pdm>`
 
-PDM is a modern Python package manager. It uses :term:`pyproject.toml` to store
-project metadata as defined in :pep:`621`.
+PDM is a modern Python package manager. It stores project metadata in the
+:ref:`[project] table <pyproject-project-table>` of :term:`pyproject.toml`.
 
 .. _pex:
 

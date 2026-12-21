@@ -96,6 +96,8 @@ If it cannot be created, or if required core metadata is not available,
 installers must report an error and fail to install the project.
 
 
+.. _installed-project-record:
+
 The RECORD file
 ===============
 
@@ -224,6 +226,8 @@ of requirement (i.e. name plus version specifier).
 
 Its detailed specification is at :ref:`direct-url`.
 
+
+.. _installed-project-licenses-directory:
 
 The :file:`licenses/` subdirectory
 ==================================
