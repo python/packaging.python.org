@@ -222,11 +222,6 @@ in both fields) consist of:
    multiple versions of Python, does not generally include .pyc files.
 #. Wheel does not contain setup.py or setup.cfg.
 
-This version of the wheel specification is based on the distutils install
-schemes and does not define how to install files to other locations.
-The layout offers a superset of the functionality provided by the existing
-wininst and egg binary formats.
-
 
 The .dist-info directory
 ^^^^^^^^^^^^^^^^^^^^^^^^

@@ -533,8 +533,8 @@ Requires-Dist (multiple use)
    The field format specification was relaxed to accept the syntax used by
    popular publishing tools.
 
-Each entry contains a string naming some other distutils
-project required by this distribution.
+Each entry contains a string naming some other package required by this
+distribution.
 
 The format of a requirement string contains from one to four parts:
 
@@ -599,7 +599,7 @@ Requires-External (multiple use)
 Each entry contains a string describing some dependency in the
 system that the distribution is to be used.  This field is intended to
 serve as a hint to downstream project maintainers, and has no
-semantics which are meaningful to the ``distutils`` distribution.
+semantics which are meaningful to the distribution.
 
 The format of a requirement string is a name of an external
 dependency, optionally followed by a version declaration within
@@ -820,7 +820,7 @@ Provides-Dist (multiple use)
    The field format specification was relaxed to accept the syntax used by
    popular publishing tools.
 
-Each entry contains a string naming a Distutils project which
+Each entry contains a string naming a project which
 is contained within this distribution.  This field *must* include
 the project identified in the ``Name`` field, followed by the
 version : Name (Version).
@@ -862,7 +862,7 @@ Obsoletes-Dist (multiple use)
    The field format specification was relaxed to accept the syntax used by
    popular publishing tools.
 
-Each entry contains a string describing a distutils project's distribution
+Each entry contains a string describing a project's distribution
 which this distribution renders obsolete, meaning that the two projects
 should not be installed at the same time.
 
@@ -941,8 +941,7 @@ declaration within parentheses.
 
 A version declaration is a series of conditional operators and version numbers,
 separated by commas. Conditional operators must be one of "<", ">"', "<=",
-">=", "==", and "!=". Version numbers must be in the format accepted by the
-``distutils.version.StrictVersion`` class: two or three dot-separated numeric
+">=", "==", and "!=". Version numbers must be two or three dot-separated numeric
 components, with an optional "pre-release" tag on the end consisting of the
 letter 'a' or 'b' followed by a number. Example version numbers are "1.0",
 "2.3a2", "1.3.99",
