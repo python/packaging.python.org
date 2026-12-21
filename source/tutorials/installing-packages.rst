@@ -222,9 +222,8 @@ Currently, there are two common tools for creating Python virtual environments:
 
 * :doc:`venv <python:library/venv>` is available by default in Python 3.3 and later, and installs
   :ref:`pip` into created virtual environments in Python 3.4 and later
-* :ref:`virtualenv` needs to be installed separately, but supports Python 2.7+
-  and Python 3.3+, and :ref:`pip` is installed into created virtual environments
-  by default.
+* :ref:`virtualenv` needs to be installed separately, but supports Python 3.10+,
+  and :ref:`pip` is installed into created virtual environments by default.
 
 The basic usage is like so:
 
