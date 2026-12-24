@@ -137,8 +137,6 @@ If that still doesn't allow you to run ``python -m pip``:
   <https://bootstrap.pypa.io/get-pip.py>`_ [1]_
 
 * Run ``python get-pip.py``. [2]_  This will install or upgrade pip.
-  Additionally, it may install :ref:`setuptools` and :ref:`wheel` if they're
-  not installed already.
 
   .. warning::
 
@@ -224,11 +222,8 @@ Currently, there are two common tools for creating Python virtual environments:
 
 * :doc:`venv <python:library/venv>` is available by default in Python 3.3 and later, and installs
   :ref:`pip` into created virtual environments in Python 3.4 and later
-  (Python versions prior to 3.12 also installed :ref:`setuptools`).
-* :ref:`virtualenv` needs to be installed separately, but supports Python 2.7+
-  and Python 3.3+, and :ref:`pip`, :ref:`setuptools` and :ref:`wheel` are
-  installed into created virtual environments by default. Note that ``setuptools`` is no longer
-  included by default starting with Python 3.12 (and ``virtualenv`` follows this behavior).
+* :ref:`virtualenv` needs to be installed separately, but supports Python 3.10+,
+  and :ref:`pip` is installed into created virtual environments by default.
 
 The basic usage is like so:
 
@@ -350,7 +345,7 @@ To install greater than or equal to one version and less than another:
 
 
 To install a version that's :ref:`compatible <version-specifiers-compatible-release>`
-with a certain version: [4]_
+with a certain version:
 
 .. tab:: Unix/macOS
 
@@ -621,7 +616,3 @@ you know publishes one, you can include it in the pip installation command:
        :ref:`virtualenv`) will create virtualenv environments with ``pip``
        pre-installed, thereby making it an equal alternative to
        :ref:`virtualenv`.
-
-.. [4] The compatible release specifier was accepted in :pep:`440`
-       and support was released in :ref:`setuptools` v8.0 and
-       :ref:`pip` v6.0.
