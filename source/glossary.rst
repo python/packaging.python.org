@@ -295,9 +295,7 @@ Glossary
         projects in Python packaging. They maintain a site at
         :doc:`pypa.io <pypa:index>`, host projects on `GitHub
         <https://github.com/pypa>`_, and discuss issues on the
-        `distutils-sig mailing list
-        <https://mail.python.org/mailman3/lists/distutils-sig.python.org/>`_
-        and `the Python Discourse forum <https://discuss.python.org/c/packaging>`__.
+        `the Python Discourse forum <https://discuss.python.org/c/packaging>`__.
 
 
     Python Package Index (PyPI)
@@ -373,7 +371,7 @@ Glossary
     setup.py
     setup.cfg
 
-        The project specification files for :ref:`distutils` and :ref:`setuptools`.
+        The project specification files for :ref:`setuptools`.
         See also :term:`pyproject.toml`.
 
 

@@ -88,14 +88,12 @@ Windows
 py2exe
 ^^^^^^
 
-:pypi:`py2exe` is a distutils extension which
-allows to build standalone Windows executable programs (32-bit and 64-bit)
+:pypi:`py2exe` is a software to build standalone Windows executable programs
 from Python scripts. Python versions included in the official development
 cycle are supported (refers to `Status of Python branches`__). py2exe can
 build console executables and windows (GUI) executables. Building windows
 services, and DLL/EXE COM servers might work but it is not actively supported.
-The distutils extension is released under the MIT-licence and Mozilla
-Public License 2.0.
+py2exe is released under the MIT-licence and Mozilla Public License 2.0.
 
 .. __: https://devguide.python.org/versions/
 
