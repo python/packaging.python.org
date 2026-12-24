@@ -176,9 +176,9 @@ the contents of the ``dist/`` folder into PyPI unconditionally.
 
    Starting with version
    `v1.11.0 <https://github.com/pypa/gh-action-pypi-publish/releases/tag/v1.11.0>`_,
-   `pypa/gh-action-pypi-publish`_ generates and uploads :pep:`740`-compatible
-   attestations for each distribution by default. No additional manual
-   signing steps are required.
+   `pypa/gh-action-pypi-publish`_ generates and uploads
+   :ref:`attestations <index-hosted-attestations>` for each distribution by default.
+   No additional manual signing steps are required.
 
 
 Separate workflow for publishing to TestPyPI

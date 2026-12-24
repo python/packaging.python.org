@@ -171,8 +171,8 @@ Glossary
     License Identifier
     SPDX Identifier
 
-        A valid SPDX short-form license identifier,
-        originally specified in :pep:`639`.
+        An SPDX short-form license identifier allowed by the
+        :doc:`license expression specification </specifications/license-expression>`.
         This includes all valid SPDX identifiers and
         the custom ``LicenseRef-[idstring]`` strings conforming to the
         SPDX specification.
@@ -316,7 +316,7 @@ Glossary
     pyproject.toml
 
         The tool-agnostic :term:`Project` specification file.
-        Defined in :pep:`518`.
+        See the :ref:`pyproject-toml-spec`.
 
     Release
 

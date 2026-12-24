@@ -167,7 +167,8 @@ and techniques, listed in alphabetical order, to see if one of them is a better 
   or converting them to pip-tools compatible output. Designed for containerized
   Python applications, but not limited to them.
 * `PDM <https://github.com/pdm-project/pdm>`_ for a modern Python package
-  management relying on standards such as :pep:`517` and :pep:`621`.
+  manager that supports :pep:`517` and the :ref:`[project] table <pyproject-project-table>`
+  in :file:`pyproject.toml`.
 * `pip-tools <https://github.com/pypa/pip-tools>`_ for creating a lock file of all
   dependencies from a list of packages directly used in a project, and ensuring that
   only those dependencies are installed.

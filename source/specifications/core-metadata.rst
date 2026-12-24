@@ -151,8 +151,6 @@ you have a sdist and a wheel which you didn't build from that sdist, you cannot
 assume that the wheel's metadata matches that of the sdist, even if the field
 is not marked as ``Dynamic``.
 
-Full details of the semantics of ``Dynamic`` are described in :pep:`643`.
-
 .. _core-metadata-platform:
 
 Platform (multiple use)
@@ -486,7 +484,10 @@ License-File (multiple use)
 
 Each entry is a string representation of the path of a license-related file.
 The path is located within the project source tree, relative to the project
-root directory. For details see :pep:`639`.
+root directory. See the file layout requirements for
+:ref:`source distributions <source-distribution-file-format>`,
+:ref:`wheels <dist-info-licenses-directory>`, and
+:ref:`installed projects <installed-project-licenses-directory>`.
 
 Examples::
 
@@ -511,9 +512,8 @@ and the Python Package Index publishes a dynamic list of
 `currently defined classifiers <https://pypi.org/classifiers/>`__.
 
 .. note::
-    The use of ``License ::`` classifiers  is deprecated as of Metadata 2.4,
-    use ``License-Expression`` instead. See
-    `PEP 639 <https://peps.python.org/pep-0639/#deprecate-license-classifiers>`_.
+    The use of ``License ::`` classifiers is deprecated as of Metadata 2.4.
+    Use :ref:`core-metadata-license-expression` instead.
 
 This field may be followed by an environment marker after a semicolon.
 
@@ -1015,13 +1015,12 @@ License
 
 .. versionadded:: 1.0
 .. deprecated:: 2.4
-   in favour of ``License-Expression``.
+   in favour of :ref:`core-metadata-license-expression`.
 
 .. warning::
     As of Metadata 2.4, ``License`` and ``License-Expression`` are mutually
     exclusive. If both are specified, tools which parse metadata will disregard
     ``License`` and PyPI will reject uploads.
-    See `PEP 639 <https://peps.python.org/pep-0639/#deprecate-license-field>`__.
 
 Text indicating the license covering the distribution where the license
 is not a selection from the "License" Trove classifiers. See
