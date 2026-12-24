@@ -12,9 +12,9 @@ of installed Python packages in its site directories, but shares the standard
 library with the base installed Python.
 
 A Python interpreter detects whether it is in a virtual environment by looking
-for a ``pyvenv.cfg`` file in the directory containing its executable or in that
-directory's parent, without resolving symlinks to the executable. The
-``pyvenv.cfg`` needs to have at least a ``home`` key to declare a virtual
+for a :ref:`pyvenv-cfg` file in the directory containing its executable or in
+that directory's parent, without resolving symlinks to the executable. The
+:ref:`pyvenv-cfg` needs to have at least a ``home`` key to declare a virtual
 environment.
 
 
@@ -33,17 +33,19 @@ step is optional and hence the changes it makes can't be reliably used to
 detect whether a Python program is running in a virtual environment or not).
 
 
+.. _pyvenv-cfg:
+
 ``pyvenv.cfg``
 ==============
 
-The ``pyvenv.cfg`` has lines in the form ``key = value``. The following keys
-are defined:
+The :file:`pyvenv.cfg` has lines in the form ``key = value``. The following
+keys are defined:
 
 * ``home``: The directory containing the Python executable used to create this
   virtual environment.
-* ``include-system-site-packages``: When ``true`` or absent, the ``site``
-  module will also add the system site directories to ``sys.path`` after the
-  virtual environment site directories. If ``false``, the system site
+* ``include-system-site-packages``: When ``true`` or absent, the :py:mod:`site`
+  module will also add the system site directories to :py:data:`sys.path` after
+  the virtual environment site directories. If ``false``, the system site
   directories are not included. It is RECOMMENDED to set it to ``false`` when
   creating a virtual environments. The value is not case sensitive.
 * ``python-version``: Contains a string value with the major and minor version
@@ -56,10 +58,10 @@ are defined:
 Declaring installation environments as Python virtual environments
 ==================================================================
 
-Even in the absence of a ``pyvenv.cfg`` file, any approach (e.g.
-``sitecustomize.py``, patching the installed Python runtime) that results in
-:py:data:`sys.prefix` and :py:data:`sys.base_prefix` having different values,
-while still providing a matching default package installation scheme in
+Even in the absence of a :ref:`pyvenv-cfg` file, any approach (e.g.
+:file:`sitecustomize.py`, patching the installed Python runtime) that results
+in :py:data:`sys.prefix` and :py:data:`sys.base_prefix` having different
+values, while still providing a matching default package installation scheme in
 :py:mod:`sysconfig`, will be detected and behave as a Python virtual
 environment.
 
@@ -115,16 +117,16 @@ With regard to committing a :file:`.venv` redirect file to version control, it
 MAY be done when the location of the virtual environment is considered static
 for a project once it is set up. For instance, some projects that use
 :doc:`tox <tox:index>` have a "dev" environment defined in their configuration
-that ends up at ``.tox/dev``. Setting a :file:`.venv` redirect file to point to
-that virtual environment and checking in the file is reasonable. The same goes
-for a project that is only worked on within a container where the location of
-the virtual environment is controlled and thus static on the file system. The
-guidance of NOT committing your actual virtual environment to version control
-is unchanged by this specification.
+that ends up at :file:`.tox/dev`. Setting a :file:`.venv` redirect file to
+point to that virtual environment and checking in the file is reasonable. The
+same goes for a project that is only worked on within a container where the
+location of the virtual environment is controlled and thus static on the file
+system. The guidance of NOT committing your actual virtual environment to
+version control is unchanged by this specification.
 
 IF a tool can detect that an environment is already in use (e.g., the
-``VIRTUAL_ENV`` environment variable is set), THEN tools SHOULD respect the
-user's choice and use the activated/in-use environment over the default
+:envvar:`VIRTUAL_ENV` environment variable is set), THEN tools SHOULD respect
+the user's choice and use the activated/in-use environment over the default
 environment when no previous environment selection has occurred or the tool
 doesn't have its own justification for ignoring the user's supposed choice.
 Tools MAY choose to override even a previous environment selection if an
@@ -137,6 +139,28 @@ situation. The expectation, though, is the invalid directory/file will not
 simply be ignored.
 
 
+Activation
+==========
+
+A virtual environment MAY be _activated_ in the running shell. When that
+occurs, the :envvar:`PATH` environment variable will be manipulated to put
+the :file:`bin` or :file:`Scripts` directory from the virtual environment at
+the front. This is to make it easier to use the ``python`` command to launch
+the virtual environment's Python interpreter. This will also shadow any other
+matching commands on :envvar:`PATH`, e.g. ``python3``.
+
+Due not that virtual environment activation is OPTIONAL and is entirely a
+development convenience for the :envvar:`PATH` manipulation; direct execution
+of the various commands in :file:`bin` / :file:`Scripts` is always possible. It
+should never be expected that a virtual environment be activated in order to
+use a virtual environment.
+
+.. envvar:: VIRTUAL_ENV
+
+   If a virtual environment is activated, the environment variable points to
+   the virtual environment directory.
+
+
 History
 =======
 
@@ -145,3 +169,5 @@ History
   ``include-system-site-packages`` defaults to ``true``.
 - Dec 2026: Added :pep:`832`.
 - Dec 2026: Added ``python-version`` from :pep:`838`.
+- Dec 2026: Define what "activation" means and the :envvar:`!VIRTUAL_ENV`
+  environment variable.
